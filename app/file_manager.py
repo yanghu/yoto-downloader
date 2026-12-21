@@ -135,6 +135,55 @@ def _find_cover(title: str, rel_from_audio: str) -> str | None:
     return None
 
 
+def resolve_song_files(audio_paths: list[str]) -> tuple[list[dict], list[str]]:
+    """Safely resolve relative audio paths under /downloads into file metadata.
+
+    Applies the same path-traversal guard as ``delete_files`` / ``archive_selected``.
+    Returns ``(resolved_items, errors)`` where each item contains:
+      - ``audio_rel``: relative path from /downloads
+      - ``audio_path``: absolute resolved path to the .m4a file
+      - ``cover_path``: absolute path to the best cover (_square.jpg preferred) or None
+      - ``display_name``: filename stem (e.g. ``Title - Artist [Album]``)
+      - ``title``: parsed song title
+    """
+    base = os.path.realpath(os.path.dirname(AUDIO_BASE_DIR))  # /downloads
+    resolved: list[dict] = []
+    errors: list[str] = []
+
+    for rel_path in audio_paths:
+        full_audio = os.path.realpath(
+            os.path.join(base, rel_path.replace("/", os.sep))
+        )
+
+        if not full_audio.startswith(base + os.sep):
+            errors.append(f"{rel_path}: Invalid path")
+            continue
+
+        if not os.path.isfile(full_audio):
+            errors.append(f"{rel_path}: File not found")
+            continue
+
+        display_name = os.path.splitext(os.path.basename(full_audio))[0]
+        title, _artist, _album = _parse_filename(display_name)
+        rel_from_audio = os.path.relpath(os.path.dirname(full_audio), AUDIO_BASE_DIR)
+        cover_rel = _find_cover(display_name, rel_from_audio)
+        cover_abs = (
+            os.path.join(base, cover_rel.replace("/", os.sep)) if cover_rel else None
+        )
+
+        resolved.append(
+            {
+                "audio_rel": rel_path,
+                "audio_path": full_audio,
+                "cover_path": cover_abs,
+                "display_name": display_name,
+                "title": title,
+            }
+        )
+
+    return resolved, errors
+
+
 def delete_files(audio_paths: list[str]) -> list[dict]:
     """Delete audio files and their matching covers.
 

@@ -4,6 +4,11 @@ CLAUDE.md
 # Downloads (Docker volume mount — don't commit media files)
 downloads/
 
+# Yoto API OAuth tokens & local shortlist config (NEVER commit secrets!)
+yoto-config/
+auth.json
+shortlist.json
+
 # Environment variables
 .env
 *.env

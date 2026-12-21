@@ -7,10 +7,16 @@ services:
     volumes:
       # Downloads stored locally under the repo so they survive restarts
       - ./downloads:/downloads
+      # Optional Yoto OAuth token & shortlist persistence (gitignored)
+      - ./yoto-config:/config
       # Mount source code so uvicorn --reload picks up changes without rebuilding
       - ./app:/app
     environment:
       - TZ=America/Los_Angeles
       - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
+      - YOTO_AUTH_FILE=${YOTO_AUTH_FILE:-/config/auth.json}
+      - YOTO_SHORTLIST_FILE=${YOTO_SHORTLIST_FILE:-/config/shortlist.json}
+      - YOTO_PLAYLIST_SHORTLIST=${YOTO_PLAYLIST_SHORTLIST:-}
+      - YOTO_AUTO_ARCHIVE=${YOTO_AUTO_ARCHIVE:-false}
     # --reload watches /app for changes and restarts automatically
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload

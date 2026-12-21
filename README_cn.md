@@ -169,14 +169,35 @@ PR 只触发测试，不会推送镜像。
 
 ## 📱 iOS 快捷指令配置
 
+### 方案 A：动态常用歌单选择（推荐，零硬编码）
+
+分享链接时弹出「添加到哪个 Yoto 歌单？」菜单，常用歌单直接从服务端同步（在网页端修改常用歌单后，iPhone 立即生效，无需改快捷指令）：
+
 1. 设置快捷指令在 **共享表单中显示**（接收类型：*URL* 和 *文章/文本*）。
-2. 添加操作：**获取输入中的 URL (Get URLs from Input)**。（这一步非常关键，它能将 YouTube 夹杂着文字的分享内容洗得只剩纯净链接）。
-3. 添加操作：**获取 URL 内容 (Get contents of URL)**。
-4. 配置参数：
-* URL: `http://<你的 NAS 局域网 IP>:8000/download`
-* 方法: `POST`
-* 请求体: `JSON`
-* 字段: 添加新字段 -> 文本 -> 键: `url` -> 值: 选择上方步骤拿到的 **“输入中的 URL”**。
+2. 添加操作：**获取输入中的 URL (Get URLs from Input)**。
+3. 添加操作：**获取 URL 内容 (Get contents of URL)**：
+   - URL: `http://<你的 NAS 局域网 IP>:8000/api/yoto/playlists?shortlist_only=true`
+   - 方法: `GET`
+4. 添加操作：**获取词典值 (Get Dictionary Value)**：
+   - 键: `shortcut_choices`（返回按常用顺序排好的列表，第一项为 `仅下载到 NAS`）
+5. 添加操作：**从列表中选取 (Choose from List)**：
+   - 提示: `添加到哪个 Yoto 歌单？`
+6. 添加操作：**获取 URL 内容 (Get contents of URL)**：
+   - URL: `http://<你的 NAS 局域网 IP>:8000/download`
+   - 方法: `POST`，请求体: `JSON`
+   - 字段 `url` (文本) -> 第 2 步拿到的 **输入中的 URL**
+   - 字段 `playlist` (文本) -> 第 5 步拿到的 **所选项目**（选 `仅下载到 NAS` 时服务端会自动只下载不上传，无需写 `如果` 判断！）
+   - （可选）字段 `auto_archive` (布尔) -> `true`（上传到 Yoto 成功后自动归档本地文件）
+7. （可选）添加操作：**获取词典值**（键 `message`）-> **显示通知 (Show Notification)**。
+
+### 方案 B：经典极简版（仅下载到本地，100% 向后兼容）
+
+1. 设置快捷指令在 **共享表单中显示**（接收类型：*URL* 和 *文章/文本*）。
+2. 添加操作：**获取输入中的 URL (Get URLs from Input)**。
+3. 添加操作：**获取 URL 内容 (Get contents of URL)**：
+   - URL: `http://<你的 NAS 局域网 IP>:8000/download`
+   - 方法: `POST`，请求体: `JSON`
+   - 字段 `url` (文本) -> 上一步拿到的 **输入中的 URL**。
 
 
 

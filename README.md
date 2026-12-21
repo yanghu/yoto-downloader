@@ -170,14 +170,28 @@ PRs only run tests — no image is published.
 
 ## 📱 iOS Shortcut Setup
 
+### Option A: Dynamic Yoto Playlist Picker (Recommended)
+
+Pick a target Yoto MYO playlist right from the iPhone Share Sheet, synced dynamically from your server's shortlist:
+
 1. Enable **Show in Share Sheet** (Accepts: *URLs* and *Articles/Text*).
-2. Add action: **Get URLs from Input**. (Crucial for extracting clean links from YouTube's shared text).
-3. Add action: **Get contents of URL**.
-4. Configure:
-* URL: `http://<YOUR_NAS_IP>:8000/download`
-* Method: `POST`
-* Request Body: `JSON`
-* Key: `url` (Text) -> Value: *Output from "Get URLs from Input"*.
+2. Add action: **Get URLs from Input**.
+3. Add action: **Get contents of URL** (`GET http://<YOUR_NAS_IP>:8000/api/yoto/playlists?shortlist_only=true`).
+4. Add action: **Get Dictionary Value** for key `shortcut_choices`.
+5. Add action: **Choose from List** (Prompt: `Add to Yoto playlist?`).
+6. Add action: **Get contents of URL**:
+   * URL: `http://<YOUR_NAS_IP>:8000/download`
+   * Method: `POST`, Request Body: `JSON`
+   * `url` (Text) -> Output from **Get URLs from Input**
+   * `playlist` (Text) -> **Chosen Item** (selecting `仅下载到 NAS` automatically downloads locally without uploading)
+   * *(Optional)* `auto_archive` (Boolean) -> `true`
+7. *(Optional)* **Get Dictionary Value** (`message`) -> **Show Notification**.
+
+### Option B: Classic Download-Only (100% Backward Compatible)
+
+1. Enable **Show in Share Sheet** (Accepts: *URLs* and *Articles/Text*).
+2. Add action: **Get URLs from Input**.
+3. Add action: **Get contents of URL** (`POST http://<YOUR_NAS_IP>:8000/download`, JSON body `{"url": <URL>}`).
 
 
 

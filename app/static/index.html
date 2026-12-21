@@ -131,6 +131,54 @@
             background: var(--warning);
         }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ── Yoto Status Pill ── */
+        .yoto-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .yoto-status-pill:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .yoto-status-pill.connected {
+            border-color: rgba(34, 197, 94, 0.35);
+            background: rgba(34, 197, 94, 0.08);
+            color: #86efac;
+        }
+
+        .yoto-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+        }
+
+        .yoto-status-pill.connected .yoto-status-dot {
+            background: var(--success);
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        }
+
         /* ══════════════════════════ TOOLBAR ══════════════════════════ */
         .toolbar {
             max-width: 1400px;
@@ -292,6 +340,230 @@
             opacity: 0.3;
             cursor: not-allowed;
             box-shadow: none;
+        }
+
+        .btn-yoto {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+        }
+
+        .btn-yoto:hover:not(:disabled) {
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.38);
+        }
+
+        .btn-yoto:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* ── Yoto Modals & Form Controls ── */
+        .modal h2.modal-title-yoto {
+            color: #fb923c;
+        }
+
+        .modal h2.modal-title-accent {
+            color: #a5b4fc;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .form-select option,
+        .form-select optgroup {
+            background: #161622;
+            color: var(--text-primary);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .playlist-select-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .playlist-select-row .form-select {
+            flex: 1;
+        }
+
+        .icon-btn {
+            padding: 9px 11px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1;
+            transition: all var(--transition);
+        }
+
+        .icon-btn:hover:not(:disabled) {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .shortlist-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .shortlist-chip {
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all var(--transition);
+        }
+
+        .shortlist-chip:hover {
+            border-color: rgba(249, 115, 22, 0.5);
+            color: var(--text-primary);
+        }
+
+        .shortlist-chip.active {
+            background: rgba(249, 115, 22, 0.18);
+            border-color: #f97316;
+            color: #fdba74;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+            margin-bottom: 16px;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: #a5b4fc;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 0;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .shortlist-section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 12px 0 6px;
+        }
+
+        .shortlist-editor-list {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            max-height: 170px;
+            overflow-y: auto;
+            padding: 6px;
+            margin-bottom: 10px;
+        }
+
+        .shortlist-editor-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .shortlist-editor-row:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .shortlist-editor-name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-primary);
+        }
+
+        .shortlist-editor-id {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-left: 6px;
+            font-family: monospace;
+        }
+
+        .shortlist-editor-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .mini-btn {
+            padding: 3px 7px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            font-size: 11px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .mini-btn:hover:not(:disabled) {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        .mini-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
         }
 
         .btn-secondary {
@@ -880,21 +1152,27 @@
                 <div class="logo-icon">🎵</div>
                 <h1>Yoto 下载管理器</h1>
             </div>
-            <div class="stats" id="stats">
-                <div class="stat-item">
-                    <span class="stat-dot"></span>
-                    <span class="stat-value" id="stat-total">–</span>
-                    <span class="stat-label">首歌曲</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-dot"></span>
-                    <span class="stat-value" id="stat-size">–</span>
-                    <span class="stat-label">总大小</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-dot warning"></span>
-                    <span class="stat-value" id="stat-dupes">–</span>
-                    <span class="stat-label">重复</span>
+            <div class="header-right">
+                <button class="yoto-status-pill" id="yoto-status-pill" title="点击管理 Yoto 常用歌单">
+                    <span class="yoto-status-dot"></span>
+                    <span id="yoto-status-text">Yoto 检测中...</span>
+                </button>
+                <div class="stats" id="stats">
+                    <div class="stat-item">
+                        <span class="stat-dot"></span>
+                        <span class="stat-value" id="stat-total">–</span>
+                        <span class="stat-label">首歌曲</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-dot"></span>
+                        <span class="stat-value" id="stat-size">–</span>
+                        <span class="stat-label">总大小</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-dot warning"></span>
+                        <span class="stat-value" id="stat-dupes">–</span>
+                        <span class="stat-label">重复</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -915,6 +1193,14 @@
                 <input type="checkbox" class="checkbox" id="select-all">
                 <span>全选</span>
             </label>
+            <button class="btn btn-secondary" id="quick-download-btn" title="粘贴链接下载并可选直传 Yoto">
+                <span>➕</span>
+                <span>下载链接</span>
+            </button>
+            <button class="btn btn-yoto" id="yoto-upload-btn" disabled title="将所选歌曲上传到 Yoto 歌单">
+                <span>🎵</span>
+                <span>传到 Yoto</span>
+            </button>
             <button class="btn btn-archive" id="archive-btn">
                 <span>📦</span>
                 <span>一键归档全部</span>
@@ -1001,6 +1287,74 @@
         </div>
     </div>
 
+    <!-- ═══════════════════════ YOTO UPLOAD MODAL ═══════════════════════ -->
+    <div class="modal-overlay" id="yoto-upload-modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title-yoto">🎵 上传到 Yoto 歌单</h2>
+            <p id="yoto-upload-modal-message">选择目标 MYO 歌单并上传所选歌曲（含方形封面图标）：</p>
+            <div class="modal-file-list" id="yoto-upload-modal-file-list"></div>
+            <div class="form-group">
+                <div class="form-label">
+                    <span>目标 Yoto 歌单</span>
+                    <button type="button" class="link-btn" id="open-shortlist-from-upload">⚙️ 管理常用歌单</button>
+                </div>
+                <div class="shortlist-chips" id="yoto-upload-chips"></div>
+                <div class="playlist-select-row">
+                    <select class="form-select" id="yoto-playlist-select"></select>
+                    <button type="button" class="icon-btn" id="yoto-refresh-playlists-btn" title="刷新 Yoto 歌单列表">🔄</button>
+                </div>
+            </div>
+            <label class="checkbox-row">
+                <input type="checkbox" class="checkbox" id="yoto-auto-archive-cb">
+                <span>上传成功后自动归档到本地 archive 目录</span>
+            </label>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="yoto-upload-modal-cancel">取消</button>
+                <button class="btn btn-yoto" id="yoto-upload-modal-confirm">确认上传</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════ SHORTLIST MANAGER MODAL ═══════════════════════ -->
+    <div class="modal-overlay" id="yoto-shortlist-modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title-accent">⭐ 管理常用 Yoto 歌单</h2>
+            <p>常用歌单会置顶显示在网页端和 iOS 快捷指令的歌单选择列表中。</p>
+            <div class="shortlist-section-title">已置顶的常用歌单（按顺序）</div>
+            <div class="shortlist-editor-list" id="shortlist-selected-list"></div>
+            <div class="shortlist-section-title">其他 MYO 歌单</div>
+            <div class="shortlist-editor-list" id="shortlist-available-list"></div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="yoto-shortlist-cancel">取消</button>
+                <button class="btn btn-archive" id="yoto-shortlist-save">保存常用歌单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════ QUICK DOWNLOAD MODAL ═══════════════════════ -->
+    <div class="modal-overlay" id="quick-download-modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title-accent">➕ 下载 YouTube 链接</h2>
+            <p>输入 YouTube / YouTube Music 链接，可选下载完成后自动添加到 Yoto 歌单。</p>
+            <div class="form-group">
+                <div class="form-label"><span>视频或歌曲链接</span></div>
+                <input type="url" class="form-input" id="quick-download-url" placeholder="https://www.youtube.com/watch?v=... 或 https://youtu.be/..." autocomplete="off">
+            </div>
+            <div class="form-group" id="quick-download-playlist-group" style="display:none;">
+                <div class="form-label"><span>完成后添加到 Yoto 歌单（可选）</span></div>
+                <select class="form-select" id="quick-download-playlist"></select>
+            </div>
+            <label class="checkbox-row" id="quick-download-archive-row" style="display:none;">
+                <input type="checkbox" class="checkbox" id="quick-download-auto-archive">
+                <span>上传到 Yoto 成功后自动归档本地文件</span>
+            </label>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="quick-download-cancel">取消</button>
+                <button class="btn btn-archive" id="quick-download-submit">提交下载</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ═══════════════════════ TOASTS ═══════════════════════ -->
     <div class="toast-container" id="toast-container"></div>
 
@@ -1011,6 +1365,9 @@
             let selectedPaths = new Set();
             let layoutMode = localStorage.getItem('yoto-layout-mode') || 'list';
             let lastClickedPath = null;
+            let yotoStatus = { configured: false, shortlist: [], auto_archive_default: false };
+            let yotoPlaylistsData = { configured: false, shortlist: [], playlists: [] };
+            let draftShortlist = [];
 
             // ─────────────────── DOM refs ───────────────────
             const listViewWrapper = document.getElementById('list-view-wrapper');
@@ -1040,6 +1397,32 @@
             const archiveSelectedModalFileList = document.getElementById('archive-selected-modal-file-list');
             const archiveSelectedModalCancel = document.getElementById('archive-selected-modal-cancel');
             const archiveSelectedModalConfirm = document.getElementById('archive-selected-modal-confirm');
+            const yotoStatusPill = document.getElementById('yoto-status-pill');
+            const yotoStatusText = document.getElementById('yoto-status-text');
+            const yotoUploadBtn = document.getElementById('yoto-upload-btn');
+            const yotoUploadModalOverlay = document.getElementById('yoto-upload-modal-overlay');
+            const yotoUploadModalFileList = document.getElementById('yoto-upload-modal-file-list');
+            const yotoUploadChips = document.getElementById('yoto-upload-chips');
+            const yotoPlaylistSelect = document.getElementById('yoto-playlist-select');
+            const yotoRefreshPlaylistsBtn = document.getElementById('yoto-refresh-playlists-btn');
+            const yotoAutoArchiveCb = document.getElementById('yoto-auto-archive-cb');
+            const yotoUploadModalCancel = document.getElementById('yoto-upload-modal-cancel');
+            const yotoUploadModalConfirm = document.getElementById('yoto-upload-modal-confirm');
+            const openShortlistFromUpload = document.getElementById('open-shortlist-from-upload');
+            const yotoShortlistModalOverlay = document.getElementById('yoto-shortlist-modal-overlay');
+            const shortlistSelectedList = document.getElementById('shortlist-selected-list');
+            const shortlistAvailableList = document.getElementById('shortlist-available-list');
+            const yotoShortlistCancel = document.getElementById('yoto-shortlist-cancel');
+            const yotoShortlistSave = document.getElementById('yoto-shortlist-save');
+            const quickDownloadBtn = document.getElementById('quick-download-btn');
+            const quickDownloadModalOverlay = document.getElementById('quick-download-modal-overlay');
+            const quickDownloadUrl = document.getElementById('quick-download-url');
+            const quickDownloadPlaylistGroup = document.getElementById('quick-download-playlist-group');
+            const quickDownloadPlaylist = document.getElementById('quick-download-playlist');
+            const quickDownloadArchiveRow = document.getElementById('quick-download-archive-row');
+            const quickDownloadAutoArchive = document.getElementById('quick-download-auto-archive');
+            const quickDownloadCancel = document.getElementById('quick-download-cancel');
+            const quickDownloadSubmit = document.getElementById('quick-download-submit');
 
             // ─────────────────── Layout Toggle ───────────────────
             function setLayout(mode) {
@@ -1060,6 +1443,7 @@
             // ─────────────────── Init ───────────────────
             initColumnWidths();
             fetchSongs();
+            fetchYotoStatus();
 
             // ─────────────────── Data fetch ───────────────────
             async function fetchSongs() {
@@ -1191,6 +1575,7 @@
                 const count = selectedPaths.size;
                 deleteBtn.disabled = count === 0;
                 archiveSelectedBtn.disabled = count === 0;
+                yotoUploadBtn.disabled = count === 0 || !yotoStatus.configured;
                 selectedCountEl.textContent = count > 0 ? `已选 ${count} 首` : '';
 
                 const container = getActiveContainer();
@@ -1275,6 +1660,390 @@
             });
 
             searchInput.addEventListener('input', () => { render(); });
+
+            // ─────────────────── Yoto Integration ───────────────────
+            async function fetchYotoStatus() {
+                try {
+                    const resp = await fetch('/api/yoto/status');
+                    yotoStatus = await resp.json();
+                    updateYotoStatusUI();
+                } catch (e) {
+                    yotoStatus = { configured: false, shortlist: [], auto_archive_default: false };
+                    updateYotoStatusUI();
+                }
+            }
+
+            function updateYotoStatusUI() {
+                if (yotoStatus.configured) {
+                    yotoStatusPill.classList.add('connected');
+                    const count = yotoStatus.shortlist_count || 0;
+                    yotoStatusText.textContent = count > 0 ? `Yoto 已连接 · ${count} 个常用` : 'Yoto 已连接';
+                    yotoStatusPill.title = '点击管理 Yoto 常用歌单';
+                    yotoUploadBtn.title = '将所选歌曲上传到 Yoto 歌单';
+                } else {
+                    yotoStatusPill.classList.remove('connected');
+                    yotoStatusText.textContent = 'Yoto 未配置';
+                    yotoStatusPill.title = '未检测到 Yoto auth.json，仅本地下载模式可用';
+                    yotoUploadBtn.title = '需先配置 Yoto auth.json 才可直传歌单';
+                }
+                updateSelection();
+            }
+
+            async function loadYotoPlaylists(refresh = false) {
+                const url = `/api/yoto/playlists?refresh=${refresh ? 'true' : 'false'}`;
+                const resp = await fetch(url);
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    throw new Error(err.detail || `HTTP ${resp.status}`);
+                }
+                yotoPlaylistsData = await resp.json();
+                return yotoPlaylistsData;
+            }
+
+            function populatePlaylistSelect(selectEl, includeDownloadOnly = false, preferredId = '') {
+                const playlists = yotoPlaylistsData.playlists || [];
+                const shortlisted = playlists.filter(p => p.shortlisted);
+                const others = playlists.filter(p => !p.shortlisted);
+
+                let html = '';
+                if (includeDownloadOnly) {
+                    html += `<option value="">仅下载到 NAS（不传 Yoto）</option>`;
+                }
+                if (shortlisted.length > 0) {
+                    html += `<optgroup label="⭐ 常用歌单">`;
+                    html += shortlisted.map(p =>
+                        `<option value="${esc(p.cardId)}">${esc(p.label || p.title)}</option>`
+                    ).join('');
+                    html += `</optgroup>`;
+                }
+                if (others.length > 0) {
+                    html += `<optgroup label="${shortlisted.length > 0 ? '全部 MYO 歌单' : '我的 Yoto 歌单'}">`;
+                    html += others.map(p =>
+                        `<option value="${esc(p.cardId)}">${esc(p.title || p.cardId)}</option>`
+                    ).join('');
+                    html += `</optgroup>`;
+                }
+                if (!html) {
+                    html = `<option value="">暂无可用歌单</option>`;
+                }
+                selectEl.innerHTML = html;
+
+                const lastUsed = preferredId || localStorage.getItem('yoto-last-playlist-id') || '';
+                if (!includeDownloadOnly && lastUsed && [...selectEl.options].some(o => o.value === lastUsed)) {
+                    selectEl.value = lastUsed;
+                }
+            }
+
+            function renderUploadChips() {
+                const shortlisted = (yotoPlaylistsData.playlists || []).filter(p => p.shortlisted);
+                if (shortlisted.length === 0) {
+                    yotoUploadChips.innerHTML = '';
+                    return;
+                }
+                const currentVal = yotoPlaylistSelect.value;
+                yotoUploadChips.innerHTML = shortlisted.map(p => {
+                    const active = p.cardId === currentVal ? ' active' : '';
+                    return `<button type="button" class="shortlist-chip${active}" data-card-id="${esc(p.cardId)}">⭐ ${esc(p.label || p.title)}</button>`;
+                }).join('');
+            }
+
+            yotoUploadChips.addEventListener('click', (e) => {
+                const chip = e.target.closest('.shortlist-chip');
+                if (!chip) return;
+                yotoPlaylistSelect.value = chip.dataset.cardId;
+                renderUploadChips();
+            });
+
+            yotoPlaylistSelect.addEventListener('change', () => {
+                renderUploadChips();
+            });
+
+            // ── Upload Selected Songs to Yoto ──
+            yotoUploadBtn.addEventListener('click', async () => {
+                if (!yotoStatus.configured) {
+                    showToast('请先配置 Yoto 认证文件 (auth.json)', 'error');
+                    return;
+                }
+                if (selectedPaths.size === 0) return;
+
+                const songs = allSongs.filter(s => selectedPaths.has(s.audio_path));
+                yotoUploadModalFileList.innerHTML = songs
+                    .map(s => {
+                        const label = s.artist ? `${esc(s.title)} — ${esc(s.artist)}` : esc(s.title);
+                        return `<div class="modal-file-item">🎵 ${label}</div>`;
+                    })
+                    .join('');
+                document.getElementById('yoto-upload-modal-message').textContent =
+                    `将把 ${songs.length} 首歌曲（及方形封面图标）追加到选定的 Yoto 歌单：`;
+
+                const savedArchivePref = localStorage.getItem('yoto-auto-archive');
+                yotoAutoArchiveCb.checked = savedArchivePref !== null
+                    ? savedArchivePref === 'true'
+                    : Boolean(yotoStatus.auto_archive_default);
+
+                yotoPlaylistSelect.innerHTML = '<option value="">加载歌单中...</option>';
+                yotoUploadChips.innerHTML = '';
+                yotoUploadModalOverlay.classList.add('active');
+
+                try {
+                    await loadYotoPlaylists(false);
+                    populatePlaylistSelect(yotoPlaylistSelect, false);
+                    renderUploadChips();
+                } catch (e) {
+                    showToast('获取 Yoto 歌单失败: ' + e.message, 'error');
+                    yotoPlaylistSelect.innerHTML = '<option value="">加载失败，请点击刷新重试</option>';
+                }
+            });
+
+            yotoRefreshPlaylistsBtn.addEventListener('click', async () => {
+                yotoRefreshPlaylistsBtn.disabled = true;
+                try {
+                    const prev = yotoPlaylistSelect.value;
+                    await loadYotoPlaylists(true);
+                    populatePlaylistSelect(yotoPlaylistSelect, false, prev);
+                    renderUploadChips();
+                    showToast('已刷新 Yoto 歌单列表', 'success');
+                } catch (e) {
+                    showToast('刷新歌单失败: ' + e.message, 'error');
+                } finally {
+                    yotoRefreshPlaylistsBtn.disabled = false;
+                }
+            });
+
+            yotoUploadModalCancel.addEventListener('click', () => {
+                yotoUploadModalOverlay.classList.remove('active');
+            });
+            yotoUploadModalOverlay.addEventListener('click', (e) => {
+                if (e.target === yotoUploadModalOverlay) yotoUploadModalOverlay.classList.remove('active');
+            });
+
+            yotoUploadModalConfirm.addEventListener('click', async () => {
+                const playlistId = yotoPlaylistSelect.value;
+                if (!playlistId) {
+                    showToast('请先选择一个目标 Yoto 歌单', 'error');
+                    return;
+                }
+                const paths = [...selectedPaths];
+                const autoArchive = yotoAutoArchiveCb.checked;
+                localStorage.setItem('yoto-last-playlist-id', playlistId);
+                localStorage.setItem('yoto-auto-archive', String(autoArchive));
+
+                yotoUploadModalConfirm.disabled = true;
+                yotoUploadModalConfirm.textContent = '上传转码中...';
+                yotoUploadBtn.disabled = true;
+
+                try {
+                    const resp = await fetch('/api/songs/upload-to-yoto', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            paths,
+                            playlist_id: playlistId,
+                            auto_archive: autoArchive,
+                        }),
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok) {
+                        throw new Error(data.detail || `HTTP ${resp.status}`);
+                    }
+                    yotoUploadModalOverlay.classList.remove('active');
+                    const archiveMsg = data.archived > 0 ? `，已归档 ${data.archived} 首` : '';
+                    showToast(
+                        `已添加 ${data.added_tracks} 首到「${data.title}」(共 ${data.total_tracks} 首)${archiveMsg}`,
+                        'success'
+                    );
+                    if (data.archived > 0) {
+                        fetchSongs();
+                    }
+                } catch (e) {
+                    showToast('上传到 Yoto 失败: ' + e.message, 'error');
+                } finally {
+                    yotoUploadModalConfirm.disabled = false;
+                    yotoUploadModalConfirm.textContent = '确认上传';
+                    updateSelection();
+                }
+            });
+
+            // ── Shortlist Manager Modal ──
+            async function openShortlistManager() {
+                if (!yotoStatus.configured) {
+                    showToast('Yoto 尚未配置：请挂载 auth.json 到 /config/auth.json（或设置 YOTO_AUTH_FILE）', 'error');
+                    return;
+                }
+                shortlistSelectedList.innerHTML = '<div class="modal-file-item">加载歌单中...</div>';
+                shortlistAvailableList.innerHTML = '';
+                yotoShortlistModalOverlay.classList.add('active');
+
+                try {
+                    await loadYotoPlaylists(true);
+                    draftShortlist = (yotoPlaylistsData.playlists || [])
+                        .filter(p => p.shortlisted)
+                        .map(p => ({ cardId: p.cardId, label: p.label || p.title || p.cardId }));
+                    renderShortlistEditor();
+                } catch (e) {
+                    showToast('加载歌单列表失败: ' + e.message, 'error');
+                    shortlistSelectedList.innerHTML = `<div class="modal-file-item">加载失败: ${esc(e.message)}</div>`;
+                }
+            }
+
+            function renderShortlistEditor() {
+                const draftIds = new Set(draftShortlist.map(x => x.cardId));
+                if (draftShortlist.length === 0) {
+                    shortlistSelectedList.innerHTML = '<div class="modal-file-item" style="color:var(--text-tertiary)">暂无常用歌单，请从下方添加</div>';
+                } else {
+                    shortlistSelectedList.innerHTML = draftShortlist.map((item, idx) => `
+                        <div class="shortlist-editor-row">
+                            <span class="shortlist-editor-name">⭐ ${esc(item.label)}<span class="shortlist-editor-id">${esc(item.cardId)}</span></span>
+                            <div class="shortlist-editor-actions">
+                                <button type="button" class="mini-btn" data-act="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                                <button type="button" class="mini-btn" data-act="down" data-idx="${idx}" ${idx === draftShortlist.length - 1 ? 'disabled' : ''}>↓</button>
+                                <button type="button" class="mini-btn" data-act="remove" data-idx="${idx}">✕</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                const available = (yotoPlaylistsData.playlists || []).filter(p => !draftIds.has(p.cardId));
+                if (available.length === 0) {
+                    shortlistAvailableList.innerHTML = '<div class="modal-file-item" style="color:var(--text-tertiary)">所有 MYO 歌单均已加入常用</div>';
+                } else {
+                    shortlistAvailableList.innerHTML = available.map(p => `
+                        <div class="shortlist-editor-row">
+                            <span class="shortlist-editor-name">${esc(p.title || p.cardId)}<span class="shortlist-editor-id">${esc(p.cardId)}</span></span>
+                            <div class="shortlist-editor-actions">
+                                <button type="button" class="mini-btn" data-act="add" data-id="${esc(p.cardId)}" data-label="${esc(p.title || p.cardId)}">+ 加入常用</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            shortlistSelectedList.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-act]');
+                if (!btn) return;
+                const idx = parseInt(btn.dataset.idx, 10);
+                const act = btn.dataset.act;
+                if (act === 'up' && idx > 0) {
+                    [draftShortlist[idx - 1], draftShortlist[idx]] = [draftShortlist[idx], draftShortlist[idx - 1]];
+                } else if (act === 'down' && idx < draftShortlist.length - 1) {
+                    [draftShortlist[idx], draftShortlist[idx + 1]] = [draftShortlist[idx + 1], draftShortlist[idx]];
+                } else if (act === 'remove') {
+                    draftShortlist.splice(idx, 1);
+                }
+                renderShortlistEditor();
+            });
+
+            shortlistAvailableList.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-act="add"]');
+                if (!btn) return;
+                draftShortlist.push({ cardId: btn.dataset.id, label: btn.dataset.label });
+                renderShortlistEditor();
+            });
+
+            yotoStatusPill.addEventListener('click', openShortlistManager);
+            openShortlistFromUpload.addEventListener('click', () => {
+                yotoUploadModalOverlay.classList.remove('active');
+                openShortlistManager();
+            });
+            yotoShortlistCancel.addEventListener('click', () => {
+                yotoShortlistModalOverlay.classList.remove('active');
+            });
+            yotoShortlistModalOverlay.addEventListener('click', (e) => {
+                if (e.target === yotoShortlistModalOverlay) yotoShortlistModalOverlay.classList.remove('active');
+            });
+
+            yotoShortlistSave.addEventListener('click', async () => {
+                yotoShortlistSave.disabled = true;
+                yotoShortlistSave.textContent = '保存中...';
+                try {
+                    const resp = await fetch('/api/yoto/shortlist', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ playlists: draftShortlist }),
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok) {
+                        throw new Error(data.detail || `HTTP ${resp.status}`);
+                    }
+                    yotoShortlistModalOverlay.classList.remove('active');
+                    await fetchYotoStatus();
+                    await loadYotoPlaylists(false).catch(() => {});
+                    showToast(`已保存 ${data.count} 个常用歌单`, 'success');
+                } catch (e) {
+                    showToast('保存常用歌单失败: ' + e.message, 'error');
+                } finally {
+                    yotoShortlistSave.disabled = false;
+                    yotoShortlistSave.textContent = '保存常用歌单';
+                }
+            });
+
+            // ── Quick Download Modal ──
+            quickDownloadBtn.addEventListener('click', async () => {
+                quickDownloadUrl.value = '';
+                quickDownloadAutoArchive.checked = Boolean(yotoStatus.auto_archive_default);
+                quickDownloadModalOverlay.classList.add('active');
+                setTimeout(() => quickDownloadUrl.focus(), 50);
+
+                if (yotoStatus.configured) {
+                    quickDownloadPlaylistGroup.style.display = '';
+                    quickDownloadArchiveRow.style.display = 'none';
+                    quickDownloadPlaylist.innerHTML = '<option value="">加载歌单中...</option>';
+                    try {
+                        await loadYotoPlaylists(false);
+                        populatePlaylistSelect(quickDownloadPlaylist, true);
+                    } catch (e) {
+                        quickDownloadPlaylist.innerHTML = '<option value="">仅下载到 NAS（不传 Yoto）</option>';
+                    }
+                } else {
+                    quickDownloadPlaylistGroup.style.display = 'none';
+                    quickDownloadArchiveRow.style.display = 'none';
+                }
+            });
+
+            quickDownloadPlaylist.addEventListener('change', () => {
+                quickDownloadArchiveRow.style.display = quickDownloadPlaylist.value ? '' : 'none';
+            });
+
+            quickDownloadCancel.addEventListener('click', () => {
+                quickDownloadModalOverlay.classList.remove('active');
+            });
+            quickDownloadModalOverlay.addEventListener('click', (e) => {
+                if (e.target === quickDownloadModalOverlay) quickDownloadModalOverlay.classList.remove('active');
+            });
+
+            quickDownloadSubmit.addEventListener('click', async () => {
+                const url = quickDownloadUrl.value.trim();
+                if (!url) {
+                    showToast('请输入 YouTube 链接', 'error');
+                    return;
+                }
+                const body = { url };
+                if (yotoStatus.configured && quickDownloadPlaylist.value) {
+                    body.playlist_id = quickDownloadPlaylist.value;
+                    body.auto_archive = quickDownloadAutoArchive.checked;
+                }
+
+                quickDownloadSubmit.disabled = true;
+                quickDownloadSubmit.textContent = '提交中...';
+                try {
+                    const resp = await fetch('/download', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body),
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok) {
+                        throw new Error(data.detail || `HTTP ${resp.status}`);
+                    }
+                    quickDownloadModalOverlay.classList.remove('active');
+                    showToast(data.message || '已提交下载任务', data.status === 'duplicate' ? 'error' : 'success');
+                } catch (e) {
+                    showToast('提交失败: ' + e.message, 'error');
+                } finally {
+                    quickDownloadSubmit.disabled = false;
+                    quickDownloadSubmit.textContent = '提交下载';
+                }
+            });
 
             // ─────────────────── Delete flow ───────────────────
             deleteBtn.addEventListener('click', () => {

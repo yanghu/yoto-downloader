@@ -8,9 +8,14 @@ services:
     volumes:
       - ${DOWNLOAD_PATH}:/downloads
       - ${LOG_PATH}:/logs
+      - ${YOTO_CONFIG_PATH:-./yoto-config}:/config
     environment:
       - TZ=America/Los_Angeles
       - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
+      - YOTO_AUTH_FILE=${YOTO_AUTH_FILE:-/config/auth.json}
+      - YOTO_SHORTLIST_FILE=${YOTO_SHORTLIST_FILE:-/config/shortlist.json}
+      - YOTO_PLAYLIST_SHORTLIST=${YOTO_PLAYLIST_SHORTLIST:-}
+      - YOTO_AUTO_ARCHIVE=${YOTO_AUTO_ARCHIVE:-false}
     user: "${PUID}:${PGID}"
     logging:
       driver: "json-file"

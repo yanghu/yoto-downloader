@@ -23,6 +23,21 @@ LOG_DIR = os.environ.get("LOG_DIR", "/logs")
 APP_LOG_PATH = os.path.join(LOG_DIR, "app.log")
 FAILED_LOG_PATH = os.path.join(LOG_DIR, "failed.log")
 
+# Yoto Developer API integration (all optional; service degrades gracefully when unconfigured)
+YOTO_CONFIG_DIR = os.environ.get("YOTO_CONFIG_DIR", "/config")
+YOTO_AUTH_FILE = os.environ.get("YOTO_AUTH_FILE", os.path.join(YOTO_CONFIG_DIR, "auth.json"))
+YOTO_SHORTLIST_FILE = os.environ.get(
+    "YOTO_SHORTLIST_FILE", os.path.join(YOTO_CONFIG_DIR, "shortlist.json")
+)
+# Comma-separated `cardId:Label` (or `cardId`) pairs, OR JSON array of {"cardId", "label"}
+YOTO_PLAYLIST_SHORTLIST = os.environ.get("YOTO_PLAYLIST_SHORTLIST", "")
+YOTO_PLAYLIST_CACHE_TTL = int(os.environ.get("YOTO_PLAYLIST_CACHE_TTL", "300"))
+YOTO_AUTO_ARCHIVE_DEFAULT = os.environ.get("YOTO_AUTO_ARCHIVE", "false").strip().lower() in (
+    "1",
+    "true",
+    "yes",
+)
+
 
 def ensure_dirs() -> None:
     """Create all required download directories if they do not exist."""
